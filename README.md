@@ -63,6 +63,13 @@ Alternatif: Vercel ya da GitHub Pages da olur. Uygulama düz HTML/JS olduğu iç
 
 ---
 
+## Sürekli çalışma
+
+- Site **GitHub Pages**'te (https://otarikt.github.io/checklist/), veritabanı **Supabase**'te (Frankfurt) duruyor. İkisi de bulutta ve ücretsiz; bilgisayarının açık olması gerekmez.
+- Supabase ücretsiz planı 7 gün hiç kullanılmayan projeyi duraklatır. Bunu önlemek için [`.github/workflows/keepalive.yml`](.github/workflows/keepalive.yml) her gün veritabanına küçük bir istek atar.
+- GitHub, depoda 60 gün hiç değişiklik olmazsa zamanlanmış işleri kapatabilir. Öyle olursa GitHub'dan e-posta gelir; depo sayfasında **Actions → Supabase uyanık tut → Enable workflow** ile tekrar aç. Ekip uygulamayı her gün kullandığı sürece proje zaten uyumaz.
+- Proje bir şekilde duraklarsa supabase.com/dashboard'da projeye girip **Restore**'a basman yeterli; veriler silinmez.
+
 ## Yerelde deneme (demo modu)
 
 `config.js` boşken uygulama **demo modunda** açılır. Veriler sadece o tarayıcıda saklanır, şifre sorulmaz ve "Örnek görevler ekle" butonu çıkar.
